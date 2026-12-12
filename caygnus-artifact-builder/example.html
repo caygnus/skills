@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snipple share-sheet save</title>
+<meta name="claude:search" content="A sample Caygnus plan page for saving a reel to Snipple from the Android share sheet. It shows how capture works today and after, a playable step-by-step flow, the chosen option and fallback, a five-step pull request track, decisions and tests. Light paper page with Funnel type and a blue accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700&family=Funnel+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f4f7;--card:#fff;--ink:#0b0c12;--mute:#5a6074;--line:#dcdfe7;--acc:#3b4cff;--accbg:#e2e7ff;--bad:#c2264b;--badbg:#fdecef;--warn:#8d5b11;--warnbg:#f5e6c8;
+--c1:#3b4cff;--c2:#8d5b11;--c3:#7a3fc4;--c4:#0b7a6f;--c5:#c2264b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font:16px/1.6 'Funnel Sans',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.eb{font:500 11.5px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+nav.top{position:sticky;top:0;z-index:5;background:#f3f4f7ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:2px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav.top a{flex:none;font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;padding:7px 10px;border-radius:8px}
+nav.top a:hover,nav.top a:focus-visible{background:#fff;color:var(--ink)}
+h1{font:700 clamp(32px,5vw,52px)/1.06 'Funnel Display',sans-serif;letter-spacing:-.015em;margin:0 0 12px;max-width:22ch;text-wrap:balance}
+h2{font:700 clamp(24px,3vw,32px)/1.15 'Funnel Display',sans-serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+h3{font:700 16px/1.3 'Funnel Sans',sans-serif;margin:0 0 4px}
+p{margin:0 0 8px}
+.sub{color:var(--mute);max-width:62ch;margin:0 0 18px}
+section{padding:40px 0 4px}
+header.hero{padding:40px 0 8px}
+.lead{font-size:18px;max-width:60ch;margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+code{font:500 .86em "Geist Mono",monospace;background:#e3e5ec;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{font:500 13px/1.6 "Geist Mono",monospace;background:#0b0c12;color:#f5f7ff;border-radius:12px;padding:14px 16px;margin:0;overflow-x:auto}
+pre .c{color:#8a9aa2}
+.pill{display:inline-block;font:500 11px "Geist Mono",monospace;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.p-hi{background:var(--badbg);color:#a51d3e}.p-md{background:var(--warnbg);color:var(--warn)}.p-lo{background:#eef0f1;color:var(--mute)}.p-ok{background:var(--accbg);color:var(--acc)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.big .card b{display:block;font:700 34px/1 'Funnel Display',sans-serif;letter-spacing:-.02em;margin-bottom:6px}
+.big .card span{color:var(--mute);font-size:14px}
+a.go{color:var(--acc);font-weight:700;text-decoration:none}a.go:hover{text-decoration:underline}
+.journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-right:22px;font-size:14px;line-height:1.45}
+.step:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:14px;height:2px;background:#b7c0c4}
+.step:not(:last-child)::before{content:"";position:absolute;right:-21px;top:calc(50% - 4px);border:5px solid transparent;border-left:6px solid #b7c0c4}
+.step:last-child{margin-right:0}
+.step .who{font:500 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);display:block;margin-bottom:4px}
+.step.bad{border-color:#f0b6c3;background:var(--badbg)}
+.step.good{border-color:#b9c3ff;background:var(--accbg)}
+.mark{position:absolute;top:-10px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 13px 'Funnel Sans';color:#fff}
+.bad .mark{background:var(--bad)}.good .mark{background:var(--acc)}
+.rowlabel{font:500 12px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}
+@media(max-width:760px){.journey{grid-template-columns:1fr;gap:18px}.step{margin-right:0}.step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-14px;width:2px;height:10px}.step:not(:last-child)::before{display:none}}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px;margin-top:14px}
+.prow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px}
+.prow small{font:500 11px "Geist Mono",monospace;color:var(--acc);white-space:nowrap}
+.mock{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+.mock .hd{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.mock .hd b{color:var(--ink)}
+.m{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 14px;border-bottom:1px solid #e3e5ec}
+.m:last-child{border:0}
+.m b{display:block}.m small{display:block;color:var(--mute)}
+.tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
+.tag.need{background:var(--warnbg);color:var(--warn)}.tag.ok{background:var(--accbg);color:var(--acc)}.tag.sch{background:#e6eefc;color:#2a55b8}
+.btns{display:flex;gap:6px;margin-top:8px}.btns span{font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;border:1px solid var(--line)}.btns .pri{background:#0b0c12;color:#fff;border-color:#0b0c12}
+.cast{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.whoc{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:14px}
+.whoc i{width:20px;height:20px;border-radius:50%}.whoc small{color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:600 14px 'Funnel Sans',sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.stage{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto}
+.lanes{position:relative;display:grid;grid-template-columns:repeat(5,1fr);min-width:600px}
+.lane{text-align:center;font-size:13px;font-weight:700;padding:8px 4px;border-radius:10px;margin:0 5px 6px;color:#fff;opacity:.35;transition:opacity .2s}
+.lane.on{opacity:1}.lane small{display:block;font-weight:500;opacity:.9}
+.rail{position:absolute;top:52px;bottom:0;border-left:2px dashed var(--line)}
+.ev{grid-column:1/-1;position:relative;height:40px;opacity:.15;transition:opacity .2s}
+.ev.past{opacity:.45}.ev.now{opacity:1}
+.ev .ln{position:absolute;top:26px;height:3px;border-radius:2px}
+.ev .hd2{position:absolute;top:19px;width:0;height:0;border:8px solid transparent}
+.ev .lb{position:absolute;top:2px;font:500 12px "Geist Mono",monospace;white-space:nowrap;background:#fff;padding:0 6px;transform:translateX(-50%)}
+.ev .lp{position:absolute;top:6px;width:30px;height:26px;border:3px solid;border-left:0;border-radius:0 10px 10px 0}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.ctl button{font:600 14px 'Funnel Sans',sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.ctl button.pri{background:var(--ink);color:#fff}.ctl button:disabled{opacity:.35;cursor:default}
+.ctl .n{font:500 13px "Geist Mono",monospace;color:var(--mute)}
+#say{flex:1;min-width:240px;background:var(--accbg);border-radius:10px;padding:10px 12px;font-size:15px}
+#say b{display:block}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.layer{border-radius:14px;padding:14px 16px}
+.l-mod{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.l-mod div{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;font-weight:700}
+.l-mod small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.l-prim{background:#0b0c12;color:#fff}.l-prim .eb{color:#9fb0b7}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font:500 12px "Geist Mono",monospace;padding:4px 9px;border-radius:7px;background:#262b2f;color:#f5f7ff}
+.l-res{border:2px dashed #c6cfd3;color:var(--mute);font-size:14px}
+.down{text-align:center;color:var(--mute);font:500 12px "Geist Mono",monospace;padding:6px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tier{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.tier:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:40%;color:var(--mute);font-weight:700}
+.tier .dom{font:500 13px "Geist Mono",monospace;background:#e3e5ec;border-radius:6px;padding:2px 7px;display:inline-block;margin:6px 0 8px}
+.tier ul,.who3 ul{margin:0;padding-left:18px;font-size:14px}
+@media(max-width:760px){.tiers{grid-template-columns:1fr}.tier:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-22px}}
+.who3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.who3{grid-template-columns:1fr}}
+.who3 h3{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.ms{display:grid;grid-template-columns:3fr 3fr 3fr;gap:8px;margin-bottom:8px}
+.ms div{font:500 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;border-radius:8px;background:var(--accbg);color:var(--acc)}
+.track{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.pr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;line-height:1.4}
+.pr b{display:block;font:500 11px "Geist Mono",monospace;color:var(--mute);margin-bottom:4px}
+.pr strong{display:block;font-size:14px;margin-bottom:4px}
+@media(max-width:860px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}.ms{display:none}}
+.dec{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dec:last-child{border:0}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details .inner{padding-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px "Geist Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.scroll{overflow-x:auto}
+.gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.gaps .card h3{margin-bottom:10px}
+.cap{display:flex;flex-wrap:wrap;gap:6px}
+.cap span{font-size:13px;padding:4px 9px;border-radius:8px;border:1px solid var(--line);display:inline-flex;gap:6px;align-items:center}
+.cap .y{background:var(--accbg);border-color:#b9c3ff;color:#2e3a7a}
+.cap .n{background:var(--badbg);border-color:#f0b6c3;color:#8f1d36}
+.cap .p{background:var(--warnbg);border-color:#f1d9a8;color:#6b3d00}
+.cap em{font:500 10.5px "Geist Mono",monospace;font-style:normal;opacity:.8}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:0 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.tl{position:relative;display:grid;gap:0;margin-top:8px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ti{position:relative;display:grid;grid-template-columns:24px 120px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.ti i{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--acc);margin-left:5px;z-index:1;align-self:center}
+.ti .d{font:500 12px "Geist Mono",monospace;color:var(--mute)}
+.ti b{font-weight:700}.ti span{color:var(--mute)}
+.ti.end i{border-color:var(--bad);background:var(--badbg)}
+.ti.end b{color:#a51d3e}
+.bridge{font-size:18px;max-width:58ch;margin:22px 0 0;padding-left:14px;border-left:3px solid var(--acc)}
+@media(max-width:600px){.ti{grid-template-columns:24px 1fr}.ti .d{grid-column:2}.ti>div{grid-column:2}}
+footer{padding:36px 0 50px;color:var(--mute);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+<a href="#start">Start</a><a href="#story">1 How we got here</a><a href="#breaks">2 What breaks</a><a href="#after">3 After</a><a href="#play">Play a flow</a><a href="#options">Options</a><a href="#plan">4 Plan</a><a href="#decide">Decisions</a><a href="#details">Details</a>
+</div></nav>
+<div class="wrap">
+
+<header class="hero" id="start">
+<p class="eb">Plan · Snipple Android capture · Proposed Dec 13 2026 · Nothing built · 0 of 5 PRs</p>
+<h1>Saving a reel takes one tap, from any app</h1>
+<p class="lead">Today a save means copying a link into a Telegram bot. After this plan, you tap Share, pick Snipple, and get on with your scroll. Snipple keeps a link and its own notes, never a copy of the video.</p>
+<div class="big">
+<div class="card"><b>1 tap</b><span>from Share to saved, down from 5 steps</span></div>
+<div class="card"><b>under 1 s</b><span>to the Saved toast; the transcript follows in the background</span></div>
+<div class="card"><b>0 logins</b><span>to Instagram or TikTok, ever</span></div>
+</div>
+</header>
+
+<section id="story">
+<p class="eb">Chapter 1 · How we got here</p>
+<h2>Capture started as a side door</h2>
+<div class="tl" id="tl"></div>
+<p class="bridge">Each step proved search works. None made saving as easy as the Save button people already have.</p>
+</section>
+
+<section id="breaks">
+<p class="eb">Chapter 2 · What that costs today</p>
+<h2>Five steps to save one reel</h2>
+<p class="sub">Asha sees a pasta-bar reel on Instagram at 11pm and wants it for the weekend. Sample data.</p>
+<p class="rowlabel" style="color:var(--bad)">Today</p>
+<div class="journey">
+<div class="step"><span class="who">Asha</span>Taps Share on the reel</div>
+<div class="step bad"><span class="mark">✕</span><span class="who">Asha</span>Copies the link</div>
+<div class="step bad"><span class="mark">✕</span><span class="who">Asha</span>Opens Telegram, finds the bot</div>
+<div class="step bad"><span class="mark">✕</span><span class="who">Asha</span>Pastes, sends, waits about a minute</div>
+<div class="step"><span class="who">Bot</span>Replies with a title and summary</div>
+</div>
+<div class="plist" id="plist"></div>
+</section>
+
+<section id="after">
+<p class="bridge" style="margin:0 0 26px">So the fix is not a faster bot. It is Snipple in the share sheet, where the save already happens.</p>
+<p class="eb">Chapter 3 · Snipple in the share sheet</p>
+<h2>The same reel, saved in one tap</h2>
+<p class="rowlabel" style="color:var(--acc)">After</p>
+<div class="journey">
+<div class="step"><span class="who">Asha</span>Taps Share on the reel</div>
+<div class="step good"><span class="mark">✓</span><span class="who">Asha</span>Picks Snipple, pinned first</div>
+<div class="step good"><span class="mark">✓</span><span class="who">Snipple</span>Shows "Saved to Snipple"</div>
+<div class="step good"><span class="mark">✓</span><span class="who">Server</span>Transcribes and summarises in the background</div>
+<div class="step good"><span class="mark">✓</span><span class="who">Asha</span>Finds it Saturday: "that pasta place"</div>
+</div>
+<div class="g2" style="margin-top:22px">
+<div><p class="eb">Telegram today</p><div class="mock">
+<div class="hd"><b>@snipple_bot</b><span>Chat</span></div>
+<div class="m"><div><b>You</b><small>https://www.instagram.com/reel/…</small></div><small>23:02</small></div>
+<div class="m"><div><b>Bot</b><small>Saved: Tiny pasta bar near the station</small></div><small>23:03</small></div>
+</div></div>
+<div><p class="eb">Snipple after</p><div class="mock">
+<div class="hd"><b>Saved to Snipple</b><span>Add a note</span></div>
+<div class="m"><div><b>Tiny pasta bar near the station<span class="tag ok">Ready</span></b><small>Instagram · "the cacio e pepe is made in a cheese wheel"</small><div class="btns"><span>Add a note</span><span class="pri">Open</span></div></div><small>23:02</small></div>
+<div class="m"><div><b>Stretch for lower back<span class="tag need">Transcribing</span></b><small>YouTube · saved a minute ago</small></div><small>23:04</small></div>
+</div></div>
+</div>
+</section>
+
+<section id="play">
+<p class="eb">Chapter 3 · Follow each step</p>
+<h2>Play a flow</h2>
+<div class="cast" id="castRow"></div>
+<div class="tabs" id="tabs"></div>
+<div class="stage"><div class="lanes" id="lanes"></div></div>
+<div class="ctl"><button id="bk">← Back</button><button class="pri" id="nx">Next →</button><button id="pl">Play</button><span class="n" id="n"></span><div id="say" aria-live="polite"></div></div>
+</section>
+
+<section id="options">
+<p class="eb">Chapter 3 · What we chose</p>
+<h2>A share target in the app, with Telegram as the fallback</h2>
+<div class="g2">
+<div class="card"><span class="pill p-ok">Chosen · decided Dec 13 2026</span><h3 style="margin-top:8px">Android share target</h3><p>Snipple appears in every app's Share menu. The device sends the link and caption; the server fetches the rest.</p><p class="sub" style="margin:0">Evidence: every reel-saver with traction starts from the share sheet or an import, not a blank library.</p></div>
+<div class="card"><span class="pill p-lo">Fallback</span><h3 style="margin-top:8px">Forward to the Telegram bot</h3><p>Stays for desktop and for people who live in Telegram.</p><p class="sub" style="margin:0">Five steps a save; no pinning; no toast.</p></div>
+</div>
+</section>
+
+<section id="plan">
+<p class="eb">Chapter 4 · How we get there, five pull requests</p>
+<h2>The plan</h2>
+<div class="track" id="track" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div>
+</section>
+
+<section id="decide">
+<p class="eb">Decided Dec 13 2026</p>
+<h2>Decisions</h2>
+<div class="g2"><div class="card" id="settled"></div><div class="card" id="open"></div></div>
+</section>
+
+<section id="details">
+<p class="eb">For engineers</p>
+<h2>Details</h2>
+<details><summary>Tests: none run yet</summary><div class="inner scroll"><table><tbody id="tests"></tbody></table><p class="sub" style="margin-top:10px">Untested: share-sheet pinning on Android 14 and 15; links shared from TikTok Lite.</p></div></details>
+<details><summary>How every claim was checked</summary><div class="inner"><p>This page is a sample: its plan, names and numbers are made up to show the format. A real page lists the claim count here, what is true, partly true and false, and links <code>.scratch/&lt;topic&gt;/claims-ledger.md</code>.</p></div></details>
+</section>
+
+<footer>Sample plan by Caygnus, to show the format. Sample data is made up.</footer>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+$("tl").innerHTML=[["Dec 12","prototype","A Telegram bot saves links","and finds them by vague memory"],["Dec 13","decided","Named Snipple","an Android app is the main client"]]
+ .map(([d,n,t,x])=>`<div class="ti"><i></i><span class="d">${d} · ${n}</span><div><b>${t}</b> <span>· ${x}</span></div></div>`).join("")+'<div class="ti end"><i></i><span class="d">Never</span><div><b>Saving from the app you are in</b> <span>· this plan</span></div></div>';
+
+const probs=[["hi","Copy, switch app, paste: most saves never happen","PR 1"],["md","No sign it worked until the bot replies","PR 2"],["md","Snipple is not in the Share menu at all","PR 1"],["lo","Saves made offline are lost","PR 3"]];
+const L={hi:"High",md:"Medium",lo:"Low"};
+$("plist").innerHTML=probs.map(([l,t,f])=>`<div class="prow"><span class="pill p-${l}">${L[l]}</span><span>${t}</span><small>${f}</small></div>`).join("");
+
+const cast=[["Asha","the saver","--c1"],["Share sheet","Android","--c2"],["Snipple","the app","--c3"],["Server","fetch, transcribe","--c4"],["Instagram","the source","--c5"]];
+$("castRow").innerHTML=cast.map(([n,d,c])=>`<span class="whoc"><i style="background:var(${c})"></i><b>${n}</b><small>${d}</small></span>`).join("");
+const flows={
+"Save a reel":[[0,1,"Share","Asha taps Share on the reel."],[1,2,"link + caption","Android hands Snipple the link and caption."],[2,0,"Saved toast","Under a second. Asha keeps scrolling."],[2,3,"queue","The save goes to the server."],[3,4,"fetch","The server fetches the post's audio and text."],[3,3,"transcribe","What was said becomes searchable."]],
+"Find it later":[[0,2,"that pasta place","Asha types what she remembers."],[2,3,"search","Words and meaning, across every app."],[3,2,"best match","The spoken line matched."],[2,0,"open","One tap opens the reel in Instagram."]]};
+let fl="Save a reel",st=0,timer=null;
+$("tabs").innerHTML=Object.keys(flows).map(k=>`<button data-k="${k}">${k}</button>`).join("");
+const pos=i=>(i+.5)*20;
+const draw=()=>{
+ const s=flows[fl],c=s[st];
+ [...$("tabs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===fl));
+ let h=cast.map(([n,d,col],i)=>`<div class="lane${c[0]===i||c[1]===i?" on":""}" style="background:var(${col})">${n}<small>${d}</small></div>`).join("");
+ h+=cast.map((_,i)=>`<div class="rail" style="left:${pos(i)}%"></div>`).join("");
+ h+=s.map(([f,t,l],i)=>{
+  const k=i<st?"past":i===st?"now":"",col=`var(${cast[f][2]})`;
+  if(f===t)return `<div class="ev ${k}"><div class="lp" style="left:${pos(f)}%;border-color:${col}"></div><span class="lb" style="left:calc(${pos(f)}% + 80px)">${esc(l)}</span></div>`;
+  const a=Math.min(f,t),b=Math.max(f,t),r=t>f;
+  return `<div class="ev ${k}"><div class="ln" style="left:${pos(a)}%;width:${pos(b)-pos(a)}%;background:${col}"></div><div class="hd2" style="left:calc(${pos(t)}% ${r?"- 12px":"- 4px"});${r?`border-left:12px solid ${col};border-right:0`:`border-right:12px solid ${col};border-left:0`}"></div><span class="lb" style="left:${(pos(a)+pos(b))/2}%">${esc(l)}</span></div>`;
+ }).join("");
+ $("lanes").innerHTML=h;
+ $("n").textContent=`${st+1} / ${s.length}`;
+ $("say").innerHTML=`<b>${esc(cast[c[0]][0])} → ${esc(cast[c[1]][0])}</b>${esc(c[3])}`;
+ $("bk").disabled=st===0;$("nx").disabled=st===s.length-1;
+};
+const stop=()=>{clearTimeout(timer);timer=null;$("pl").textContent="Play"};
+const tick=()=>{if(st<flows[fl].length-1){st++;draw();timer=setTimeout(tick,1500)}else stop()};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){stop();fl=b.dataset.k;st=0;draw()}};
+$("nx").onclick=()=>{stop();st++;draw()};$("bk").onclick=()=>{stop();st--;draw()};
+$("pl").onclick=()=>{if(timer){stop();return}if(st===flows[fl].length-1)st=0;draw();$("pl").textContent="Pause";timer=setTimeout(tick,1500)};
+draw();
+
+
+$("track").innerHTML=[["Share target","Snipple in every Share menu"],["Saved toast","Under a second, with Add a note"],["Offline queue","Saves wait for a connection"],["Pin prompt","First-run nudge to pin Snipple"],["Telegram parity","Bot saves land in the same library"]]
+ .map(([t,g],i)=>`<div class="pr"><b>PR ${i+1} · pending</b><strong>${t}</strong>${g}</div>`).join("");
+$("settled").innerHTML='<p class="eb">Settled</p>'+[["Link and notes, never the video","not a downloader"],["No logins to other apps","official exports only"],["Toast before the transcript","speed first"]]
+ .map(([d,w])=>`<div class="dec"><span class="dot" style="background:var(--acc)"></span><span><b>${d}</b> <span style="color:var(--mute)">· ${w}</span></span></div>`).join("");
+$("open").innerHTML='<p class="eb">Open · my default</p>'+[["Ask for a note on every save?","no, offer it in the toast"],["Pin prompt on first run?","yes, after the first save"]]
+ .map(([d,w])=>`<div class="dec"><span class="dot" style="background:var(--warn)"></span><span><b>${d}</b> <span style="color:var(--mute)">· ${w}</span></span></div>`).join("");
+$("tests").innerHTML=[["A reel shared from Instagram saves","device, Android 15"],["The toast shows under a second","device"],["An offline save syncs later","device, airplane mode"]]
+ .map(([c,w])=>`<tr><td>${c}</td><td><span class="pill p-lo">Not run</span></td><td>${w}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
