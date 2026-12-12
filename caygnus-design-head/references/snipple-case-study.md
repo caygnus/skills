@@ -4,7 +4,7 @@ The first brand run with this skill's predecessor. Snipple saves reels, TikToks,
 
 ## What went wrong in the first pass
 
-1. **Visuals before positioning.** Logos, palette, icon and a brand page were made from a feature-level promise ("find it by describing it"). The person called the positioning weak and the theme "too much"; every visual was redone. Hence the ladder: positioning is locked before any pixel.
+1. **Visuals before positioning and journeys.** Logos, palette, icon and a brand page were made from a feature-level promise ("find it by describing it"). The person called the positioning weak and the theme "too much"; every visual was redone. Hence the ladder: positioning, then journeys and the page map, are locked before any pixel. The person also asked for every journey and page to be reviewed and for how each stands out from competitors.
 2. **A saturated theme where restraint was wanted.** Full-bleed ultramarine and lime read as loud. The person wanted the restraint of Apple, Airbnb and Uber: white and black, big type, one accent with one job, content-led.
 3. **Everything at once.** Strategy, voice, logo, colour, type and icon arrived in one turn. The person wanted one layer at a time, shown, then decided.
 4. **"Describe" was our word, not users'.** Review mining showed users say "saved", "find" and "remember"; nobody says "describe" or "bookmark". Users' words went into the promise.

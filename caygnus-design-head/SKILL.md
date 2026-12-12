@@ -32,13 +32,19 @@ Write 3 to 5 **territories**: each a category, an enemy, a promise, a proof only
 
 Done when category, enemy, promise, proof and line are recorded in `strategy.md` with the date, and the territories set aside are listed with why.
 
-### 4. Design language
+### 4. Journeys and page map
+
+List every journey a person takes (first open and sign-up, sign in again, the core loop, import, find, come back, share, upgrade, desktop, connections, leaving), then every page per client with its **one job**, where it's reached from, and its states (empty, loading, error, limit, offline). Read the product's plans first and mark pages they are missing. Review each journey and page twice, as head of design and as a named user, with one fix each. Then add how each journey **stands out**: what the competitors do there and what only this product does. Draw the page map, grouped by stage, with standout and missing pages marked.
+
+Done when `journeys.md` holds the journeys, the page map, the reviews and the standout table, and the person has approved the map. Changes to other teams' plans are listed for the person, not edited.
+
+### 5. Design language
 
 Draw the same key screen in 2 or 3 languages drawn from the study (for example monochrome utility, soft content-led, native calm). Once one is picked, write the language as **bets**: for each dimension (colour, type, shape, space, depth, motion, icons, imagery, signature component, voice, accessibility) one decision, the system it learns from, and its trade-off.
 
 Done when every dimension has a decision and the person has approved the set.
 
-### 5. Layers
+### 6. Layers
 
 One layer per turn, in this order, each shown visually with a recommendation and recorded once approved:
 
@@ -50,7 +56,7 @@ One layer per turn, in this order, each shown visually with a recommendation and
 
 Done when every layer has an approved decision and its files exist.
 
-### 6. Ship
+### 7. Ship
 
 Generate art from a script kept beside it (`docs/brand/scripts/`) so it can be regenerated. Render every SVG and page with `scripts/render.sh` and look at the image before saying it works. Publish the brand page as an artifact (read the artifacts guide first). Report: the decisions, the link, and what is still open for the person.
 
